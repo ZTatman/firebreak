@@ -332,6 +332,12 @@ This file is the single source of truth for codebase obstacles, oddities, and th
 **Solution/Workaround:** Set a ten-second timeout on the revoke form. Handle `htmx:timeout` and `htmx:sendError` together and clear the previous error on retry.
 **Preference:** Keep the dialog open and offer reload or retry when the result is uncertain.
 
+### Links to the same commit looked identical
+**Area:** web/app/templates/_share_links.html, share_links.html, dashboard.html
+**Obstacle:** Creation dates and lifetimes can match. Replacing the tabs after revoking a different link lost the new link’s highlight.
+**Solution/Workaround:** Show the first eight characters of the grant UUID on the card, rows, Revoke buttons’ accessible names, dialog and toast. Restore the active row highlight from the card’s full ID before the tabs swap.
+**Preference:** Keep the short reference display-only. Match and revoke by full ID and never derive a reference from the share token.
+
 ### Forgejo kept the install-time sslip.io ROOT_URL
 **Area:** Forgejo deployment (Dokploy), OAuth sign-in
 **Obstacle:** Forgejo was installed on Dokploy's generated `…sslip.io` domain, so `app.ini` kept that `ROOT_URL` after `git.firebreak.build` was added. Forgejo showed a ROOT_URL mismatch warning and OAuth2 sign-in from Firebreak was unreliable.

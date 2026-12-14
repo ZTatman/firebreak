@@ -1,5 +1,5 @@
 {% from "_icons.html" import icon %}
-{% from "_share_links.html" import tabs with context %}
+{% from "_share_links.html" import reference, tabs with context %}
 <section id="share-links"
          class="space-y-3"
          aria-labelledby="share-links-title"
@@ -19,7 +19,9 @@
           <path d="m9 12 2 2 4-4" />
         {% endcall %}
         <div class="space-y-1">
-          <h3 id="created-share-title" class="text-sm font-semibold text-foreground">Link created</h3>
+          <h3 id="created-share-title" class="text-sm font-semibold text-foreground">
+            Link <span class="font-mono">{{ reference(created_link_id) }}</span> created
+          </h3>
           <p id="created-share-notice" class="text-sm font-medium text-foreground">
             Copy it now. This link is shown only once.
           </p>

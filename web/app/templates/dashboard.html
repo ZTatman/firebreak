@@ -200,7 +200,7 @@
     <dialog id="revoke-share-link"
             class="picker-dialog confirm-dialog"
             aria-labelledby="revoke-share-link-title"
-            aria-describedby="revoke-share-link-description">
+            aria-describedby="revoke-share-link-target revoke-share-link-detail revoke-share-link-description">
       {# method="dialog" only closes the dialog if htmx hasn't taken over the form yet. #}
       <form id="revoke-share-link-form"
             method="dialog"
@@ -212,7 +212,6 @@
         <div class="space-y-1">
           <h2 id="revoke-share-link-title" class="picker-title">Revoke this share link?</h2>
           <p id="revoke-share-link-target" class="font-mono text-xs text-muted-foreground"></p>
-          {# Created date and time left: tells apart two links to the same commit. #}
           <p id="revoke-share-link-detail" class="text-xs text-muted-foreground"></p>
         </div>
         <p id="revoke-share-link-description" class="text-sm text-pretty">
@@ -360,6 +359,12 @@
         // htmx passes the incoming element wrapped in a DocumentFragment.
         document.body.addEventListener("htmx:oobBeforeSwap", ({ detail: { target, fragment } }) => {
           if (target?.id !== "share-link-tabs") return;
+          const createdId = document.getElementById("created-share")?.dataset.linkId;
+          if (createdId) {
+            for (const row of fragment.querySelectorAll(`#share-links-panel-active [data-link-id="${createdId}"]`)) {
+              row.classList.add("bg-success-muted/25");
+            }
+          }
           const current = target.querySelector('[role="tab"][aria-selected="true"]');
           const tab = current && fragment.querySelector(`#share-link-tabs #${current.id}`);
           if (tab) selectTab(tab, false);
