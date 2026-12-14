@@ -205,6 +205,7 @@
       <form id="revoke-share-link-form"
             method="dialog"
             hx-swap="none"
+            hx-request='{"timeout":10000}'
             hx-disabled-elt="#revoke-share-link-form button"
             class="space-y-4 p-6">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
@@ -256,12 +257,12 @@
           error.textContent = text;
           error.hidden = false;
         };
-        // A dropped connection or a server error can follow a revoke that was saved, so
-        // these two can't say the link is still active. Retrying is safe: a second revoke
-        // keeps the first revocation time.
-        form.addEventListener("htmx:sendError", () => showError(
+        const showUnconfirmed = () => showError(
           "Couldn’t confirm the link was revoked. Check your connection, then reload the page or try again."
-        ));
+        );
+        form.addEventListener("htmx:beforeRequest", () => { error.hidden = true; });
+        form.addEventListener("htmx:sendError", showUnconfirmed);
+        form.addEventListener("htmx:timeout", showUnconfirmed);
         form.addEventListener("htmx:responseError", ({ detail: { xhr } }) => showError({
           401: "You’ve been signed out, so the link is still active. Sign in again, then revoke it.",
           403: "Your session has changed. Reload the page, then revoke the link again.",
