@@ -11,7 +11,7 @@ For a local session, enable debug in this terminal and use the isolated Compose 
 ```sh
 export DJANGO_DEBUG=1
 unset DATABASE_URL
-docker compose -f backend/compose.yaml up -d --wait db
+docker compose -p firebreak-django -f backend/compose.yaml up -d --wait db
 uv --directory backend sync --locked
 uv --directory backend run --locked python manage.py check --database default
 uv --directory backend run --locked python manage.py runserver 127.0.0.1:8001
@@ -19,7 +19,7 @@ uv --directory backend run --locked python manage.py runserver 127.0.0.1:8001
 
 Open [the health check](http://127.0.0.1:8001/health/) or run `curl -i http://127.0.0.1:8001/health/`. A successful database query returns HTTP 200 and `{"status": "ok"}`. An unavailable database returns HTTP 503. The root URL has no page yet.
 
-Stop the server with Ctrl+C, then run `docker compose -f backend/compose.yaml down` to stop the database and keep its volume.
+Stop the server with Ctrl+C, then run `docker compose -p firebreak-django -f backend/compose.yaml down` to stop the database and keep its volume.
 
 ## Local settings and checks
 

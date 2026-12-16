@@ -359,7 +359,7 @@ This file is the single source of truth for codebase obstacles, oddities, and th
 ### Django can inherit the FastAPI database URL
 **Area:** backend/config/settings.py, backend/compose.yaml
 **Obstacle:** Both apps use `DATABASE_URL`. A shell configured for FastAPI can point Django at the existing tables.
-**Solution/Workaround:** Use the separate Django Compose project and allow only a loopback database named `firebreak_django`. Unset `DATABASE_URL` for the Compose default on 55432. A supplied URL without a port uses 5432.
+**Solution/Workaround:** Use the separate Django Compose project and allow only a loopback database named `firebreak_django`. Unset `DATABASE_URL` for the Compose default on 55432. A supplied URL without a port uses 5432. Pass `-p firebreak-django` to Django's Compose commands, because an exported `COMPOSE_PROJECT_NAME` overrides the name in the file and can point them at FastAPI's `db` container.
 **Preference:** Keep the original database and deployment untouched during comparison.
 
 ### Django signing keys changed on every restart
