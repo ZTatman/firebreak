@@ -44,6 +44,8 @@ Click the diagram to open the full-size SVG.
 
 HTMX provides interactivity (filtering, form submissions) with minimal JavaScript. Jinja2 handles server-side rendering for fast page loads.
 
+For local migration work, [run Django alongside FastAPI](backend/README.md). Docker Compose at the repository root still runs the current app.
+
 ## Quick Start
 
 ### 1. Deploy with Docker Compose

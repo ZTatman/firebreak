@@ -355,3 +355,27 @@ This file is the single source of truth for codebase obstacles, oddities, and th
 **Obstacle:** Worktrees created while the repo was at `Projects/embargo` kept `.git` files pointing there. `git worktree remove` failed with "is not a .git file", and `git worktree list` kept listing them.
 **Solution/Workaround:** Run `git worktree repair <path>` for each worktree (one path per call; zsh does not word-split an unquoted variable), confirm `git -C <path> status` is clean, then `git worktree remove <path>` and `git worktree prune`.
 **Preference:** Repair, then remove, rather than deleting directories by hand, so git's metadata stays in step.
+
+### Django can inherit the FastAPI database URL
+**Area:** backend/config/settings.py, backend/compose.yaml
+**Obstacle:** Both apps use `DATABASE_URL`. A shell configured for FastAPI can point Django at the existing tables.
+**Solution/Workaround:** Use the separate Django Compose project and allow only a loopback database named `firebreak_django`. Unset `DATABASE_URL` for the Compose default on 55432. A supplied URL without a port uses 5432.
+**Preference:** Keep the original database and deployment untouched during comparison.
+
+### Django signing keys changed on every restart
+**Area:** backend/config/settings.py, backend/pyproject.toml
+**Obstacle:** A generated fallback key varied across processes. The django-stubs plugin also loads settings during mypy runs.
+**Solution/Workaround:** Require a stable `DJANGO_SECRET_KEY` by default. For local checks and development only, set `DJANGO_DEBUG=1` to allow a fixed insecure fallback.
+**Preference:** Keep debug off by default and keep the signing key separate from token encryption.
+
+### Initial Django migrations depend on the user model
+**Area:** backend/config/settings.py, Django authentication
+**Obstacle:** Applying auth migrations before choosing the user model can make switching models require a schema and data conversion.
+**Solution/Workaround:** Keep `django.contrib.auth` out of the scaffold and don't run `migrate` yet. ZAC-29 adds the custom user model and the first migration together.
+**Preference:** Verify the scaffold with system checks and the read-only health endpoint.
+
+### Picker options can appear before HTMX attaches change handlers
+**Area:** web/app/templates/snapshot_picker.html, browser verification
+**Obstacle:** Selecting a repository immediately after the HTML appears can leave the branch selector disabled during a fast browser walkthrough.
+**Solution/Workaround:** Wait for the enabled select and for HTMX to finish settling the fragment before choosing an option.
+**Preference:** Wait for the page state instead of a fixed delay.
