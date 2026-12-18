@@ -1,0 +1,19 @@
+name: firebreak-django
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: firebreak
+      POSTGRES_PASSWORD: firebreak
+      POSTGRES_DB: firebreak_django
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - django_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U firebreak -d firebreak_django"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+volumes:
+  django_data:
